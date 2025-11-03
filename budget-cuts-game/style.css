@@ -1,0 +1,106 @@
+body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background-color: #f0f0f0;
+    margin: 0;
+}
+
+h1 {
+    color: #333;
+    margin-bottom: 20px;
+}
+
+#game-container {
+    background-color: #fff;
+    border: 2px solid #333;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+#score-display {
+    font-size: 1.2em;
+    margin-bottom: 15px;
+    color: #555;
+}
+
+#game-board {
+    width: 400px; /* Example size */
+    height: 400px; /* Example size */
+    background-color: #000; /* Pac-Man maze background */
+    border: 2px solid #000;
+    position: relative; /* For absolutely positioned characters */
+    margin: 0 auto 20px auto;
+    overflow: hidden; /* Keep characters inside */
+    display: grid; /* We'll use CSS Grid for the maze cells */
+    grid-template-columns: repeat(20, 1fr); /* Example 20x20 grid */
+    grid-template-rows: repeat(20, 1fr);
+}
+
+.character {
+    position: absolute; /* Will be updated by JavaScript */
+    width: 20px; /* Adjust size based on your images and grid */
+    height: 20px; /* Adjust size based on your images and grid */
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+#student-pacman {
+    background-image: url('assets/images/student-pacman.png');
+    /* Initial position, will be set by JS */
+    left: calc(10 * (400px / 20)); /* Example: starts at grid cell (10,10) assuming 20px per cell */
+    top: calc(10 * (400px / 20));
+}
+
+.ghost {
+    background-image: url('assets/images/admin-ghost.png');
+}
+
+#admin-ghost-1 {
+    left: calc(5 * (400px / 20));
+    top: calc(5 * (400px / 20));
+}
+
+#admin-ghost-2 {
+    left: calc(15 * (400px / 20));
+    top: calc(15 * (400px / 20));
+}
+
+
+#game-message {
+    font-size: 2em;
+    color: red;
+    margin-top: 20px;
+}
+
+.hidden {
+    display: none;
+}
+
+#start-button {
+    padding: 10px 20px;
+    font-size: 1.2em;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+#start-button:hover {
+    background-color: #45a049;
+}
+
+/* Example for maze walls - you'd generate these programmatically or with more div elements */
+/* .wall {
+    background-color: blue;
+    border: 1px solid darkblue;
+    position: absolute;
+} */
