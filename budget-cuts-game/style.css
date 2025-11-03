@@ -52,14 +52,14 @@ h1 {
 }
 
 #student-pacman {
-    background-image: url('assets/images/student-pacman.png');
+    background-image: url('Assets/images/student-pacman.png');
     /* Initial position, will be set by JS */
     left: calc(10 * (400px / 20)); /* Example: starts at grid cell (10,10) assuming 20px per cell */
     top: calc(10 * (400px / 20));
 }
 
 .ghost {
-    background-image: url('assets/images/admin-ghost.png');
+    background-image: url('Assets/images/admin-ghost.png');
 }
 
 #admin-ghost-1 {
