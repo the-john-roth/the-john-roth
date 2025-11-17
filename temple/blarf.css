@@ -1,0 +1,64 @@
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    background-color: #f0f0f0;
+}
+
+.slider-container {
+    position: relative; /* All children are positioned relative to this */
+    width: 800px; /* Set a fixed width for the slider */
+    height: 500px; /* Set a fixed height for the slider */
+    overflow: hidden; /* Important for clean edges */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    cursor: ew-resize; /* Indicates horizontal resizing */
+}
+
+.image-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.image-wrapper img {
+    /* Ensure image fills the container without stretching */
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* The 'old' (top) image is the one we will resize */
+.image-wrapper.old {
+    width: 50%; /* Start in the middle */
+    z-index: 2; /* Ensure it's on top of the 'new' image */
+}
+
+/* Handle Styling */
+.slider-handle {
+    position: absolute;
+    top: 0;
+    left: 50%; /* Start in the middle (50% from left) */
+    transform: translateX(-50%); /* Center the handle on the 50% mark */
+    width: 3px;
+    height: 100%;
+    background-color: white;
+    z-index: 3; /* Ensure it's on top of both images */
+    cursor: ew-resize;
+}
+
+/* Optional: Adding arrows to the handle */
+.slider-handle::after {
+    content: "||";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 1.5em;
+    font-weight: bold;
+    text-shadow: 0 0 5px black;
+}
